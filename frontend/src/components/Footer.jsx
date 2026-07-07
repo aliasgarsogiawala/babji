@@ -1,0 +1,67 @@
+import { Link } from "react-router-dom";
+import { Phone, MapPin, Clock, MessageCircle } from "lucide-react";
+import { SITE } from "@/lib/site";
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+  const waHref = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+    "Hi Babji Caterers, I'd like to enquire about a function."
+  )}`;
+
+  return (
+    <footer data-testid="site-footer" className="relative bg-maroon-deep text-cream mt-24">
+      <div className="grain absolute inset-0" />
+      <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-16 grid gap-12 lg:grid-cols-4">
+        <div className="lg:col-span-2 space-y-4">
+          <div className="flex items-center gap-3">
+            <span className="w-11 h-11 rounded-full bg-gold text-maroon-deep flex items-center justify-center font-display text-2xl leading-none">B</span>
+            <div>
+              <div className="font-display text-2xl">Babji Caterers & Hall</div>
+              <div className="text-xs tracking-[0.3em] uppercase text-cream/70">Mazgaon · Mumbai</div>
+            </div>
+          </div>
+          <p className="text-cream/80 max-w-md text-sm leading-relaxed">
+            Full-service catering and a warm function hall — trusted by families in Mazgaon
+            for weddings, pre-wedding functions and community celebrations since {SITE.foundedYear}.
+          </p>
+          <a data-testid="footer-wa" href={waHref} target="_blank" rel="noreferrer" className="btn-whatsapp !py-2.5 !px-4 text-sm">
+            <MessageCircle size={16} /> Chat on WhatsApp
+          </a>
+        </div>
+
+        <div className="space-y-3">
+          <div className="text-xs tracking-[0.3em] uppercase text-gold">Visit</div>
+          <div className="flex items-start gap-3 text-sm text-cream/85">
+            <MapPin size={16} className="mt-0.5 text-gold" />
+            <div>
+              {SITE.addressLines.map((l) => (
+                <div key={l}>{l}</div>
+              ))}
+              <a href={SITE.mapLink} target="_blank" rel="noreferrer" className="mt-1 inline-block text-gold hover:underline">Open in Maps →</a>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 text-sm text-cream/85"><Clock size={16} className="text-gold" />{SITE.hours}</div>
+          <a href={`tel:${SITE.phoneTel}`} data-testid="footer-phone" className="flex items-center gap-3 text-sm text-cream/85 hover:text-gold transition-colors">
+            <Phone size={16} className="text-gold" />{SITE.phoneDisplay}
+          </a>
+        </div>
+
+        <div className="space-y-3">
+          <div className="text-xs tracking-[0.3em] uppercase text-gold">Explore</div>
+          <div className="flex flex-col gap-2 text-sm">
+            <Link data-testid="footer-home" to="/" className="hover:text-gold transition-colors">Home</Link>
+            <Link data-testid="footer-catering" to="/catering" className="hover:text-gold transition-colors">Catering & Menu</Link>
+            <Link data-testid="footer-hall" to="/hall" className="hover:text-gold transition-colors">The Hall & Booking</Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative border-t border-cream/15">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/60">
+          <div>© {year} Babji Caterers & Hall. Made with love in Mazgaon.</div>
+          <div>Placeholder phone & WhatsApp — owner to replace before launch.</div>
+        </div>
+      </div>
+    </footer>
+  );
+}

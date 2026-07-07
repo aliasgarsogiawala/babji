@@ -1,0 +1,300 @@
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import axios from "axios";
+import { toast } from "sonner";
+import {
+  MapPin, Phone, Clock, Users, Utensils, Sparkles, CheckCircle2, MessageCircle, PartyPopper,
+} from "lucide-react";
+import { SITE, HALL_GALLERY } from "@/lib/site";
+import { useReveal } from "@/hooks/useReveal";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
+
+const FUNCTION_TYPES = [
+  "Wedding",
+  "Pre-wedding function",
+  "Family function",
+  "Other",
+];
+
+const initialForm = {
+  function_type: "Wedding",
+  date: "",
+  time: "",
+  guests: "",
+  name: "",
+  phone: "",
+  message: "",
+};
+
+export default function Hall() {
+  useReveal();
+  const location = useLocation();
+  const [form, setForm] = useState(initialForm);
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    if (location.hash === "#booking") {
+      const el = document.getElementById("booking");
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
+    }
+  }, [location]);
+
+  const onChange = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setErrorMsg("");
+    if (!form.name.trim() || !form.phone.trim() || !form.date || !form.time || !form.guests) {
+      setErrorMsg("Please fill in all required fields.");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const payload = {
+        function_type: form.function_type,
+        date: form.date,
+        time: form.time,
+        guests: parseInt(form.guests, 10),
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        message: form.message || "",
+      };
+      await axios.post(`${API}/bookings`, payload);
+      setSuccess(true);
+      toast.success("Enquiry received — we'll be in touch shortly.");
+    } catch (err) {
+      console.error(err);
+      setErrorMsg("Something went wrong. Please try WhatsApp or call us directly.");
+      toast.error("Could not submit enquiry.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const waMessage = encodeURIComponent(
+    `Hi Babji Caterers, I'd like to book the hall.\nFunction: ${form.function_type}\nDate: ${form.date || "TBD"}\nTime: ${form.time || "TBD"}\nGuests: ${form.guests || "TBD"}\nName: ${form.name || "—"}`
+  );
+  const waHref = `https://wa.me/${SITE.whatsappNumber}?text=${waMessage}`;
+
+  const includes = [
+    { icon: Users, title: "Warm capacity for family functions", body: "Seats — placeholder for owner (e.g., 150 seated · 250 standing)." },
+    { icon: Utensils, title: "On-site catering", body: "Our own kitchen catering — no outside vendor headache." },
+    { icon: Sparkles, title: "Decor-friendly", body: "Bring your own decorator or use our trusted partners." },
+    { icon: PartyPopper, title: "Best for pre-wedding & family", body: "Mehendi, sangeet, birthdays, community thaals & more." },
+  ];
+
+  return (
+    <div data-testid="hall-page" className="pt-20">
+      {/* HERO */}
+      <section className="relative">
+        <div className="relative h-[60vh] min-h-[420px] overflow-hidden">
+          <img
+            src={HALL_GALLERY[0].src}
+            alt="Babji hall set for a celebration"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-maroon-deep/60 via-maroon-deep/40 to-maroon-deep/85" />
+          <div className="grain absolute inset-0" />
+          <div className="relative max-w-5xl mx-auto px-5 lg:px-8 h-full flex flex-col justify-end pb-16 text-cream">
+            <div className="gold-divider mb-5 max-w-xs"><span>The Hall</span></div>
+            <h1 className="font-display text-5xl md:text-7xl leading-[1.05] mb-4 text-balance">
+              Our hall — set for your celebration.
+            </h1>
+            <p className="max-w-2xl text-cream/85 text-lg">
+              A warm, decor-friendly hall in Sitafalwadi, Mazgaon — with on-site catering from
+              the same family kitchen you already love.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* DETAILS */}
+      <section className="bg-cream">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {includes.map((it, i) => {
+              const Icon = it.icon;
+              return (
+                <div key={i} className="card-warm p-7 reveal" data-testid={`hall-feature-${i}`}>
+                  <div className="w-11 h-11 rounded-full bg-cream-warm text-maroon flex items-center justify-center mb-4">
+                    <Icon size={18} />
+                  </div>
+                  <h3 className="font-display text-2xl text-maroon-deep mb-2">{it.title}</h3>
+                  <p className="text-sm text-charcoal-soft leading-relaxed">{it.body}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* HALL GALLERY */}
+      <section className="bg-cream-warm">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20">
+          <div className="mb-10 reveal">
+            <div className="gold-divider mb-4 justify-start max-w-xs"><span>The Space</span></div>
+            <h2 className="font-display text-4xl md:text-5xl text-maroon-deep">Take a look inside.</h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+            {HALL_GALLERY.map((img, i) => (
+              <div key={img.src} className={`reveal overflow-hidden rounded-2xl ${i === 0 ? "md:row-span-2 md:col-span-2" : ""}`}>
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className={`w-full ${i === 0 ? "h-[300px] md:h-full min-h-[400px]" : "h-56 md:h-64"} object-cover hover:scale-105 transition-transform duration-700`}
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LOCATION */}
+      <section className="bg-cream" id="location">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20">
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            <div className="reveal">
+              <div className="gold-divider mb-4 justify-start max-w-xs"><span>Location</span></div>
+              <h2 className="font-display text-4xl md:text-5xl text-maroon-deep mb-6">Find us in Mazgaon.</h2>
+              <div className="space-y-4 text-charcoal">
+                <div className="flex items-start gap-3">
+                  <MapPin className="text-maroon mt-1" size={18} />
+                  <div>
+                    {SITE.addressLines.map((l) => (<div key={l}>{l}</div>))}
+                    <a href={SITE.mapLink} target="_blank" rel="noreferrer" data-testid="open-maps" className="mt-2 inline-block text-gold-deep hover:underline">Open in Google Maps →</a>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3"><Clock className="text-maroon" size={18} />{SITE.hours}</div>
+                <a href={`tel:${SITE.phoneTel}`} data-testid="hall-phone" className="flex items-center gap-3 hover:text-maroon transition-colors">
+                  <Phone className="text-maroon" size={18} />{SITE.phoneDisplay}
+                </a>
+              </div>
+              <p className="text-xs text-charcoal-soft mt-6">Phone & WhatsApp numbers are placeholders — owner to replace with real details before launch.</p>
+            </div>
+            <div className="reveal rounded-3xl overflow-hidden border border-cream-warm shadow-xl aspect-video">
+              <iframe
+                data-testid="map-embed"
+                title="Babji Caterers & Hall location on Google Maps"
+                src={SITE.mapEmbed}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BOOKING */}
+      <section id="booking" className="bg-maroon-deep text-cream relative overflow-hidden">
+        <div className="grain absolute inset-0" />
+        <div className="relative max-w-6xl mx-auto px-5 lg:px-8 py-20">
+          <div className="max-w-2xl mb-10 reveal">
+            <div className="gold-divider mb-4 justify-start max-w-xs"><span>Book the Hall</span></div>
+            <h2 className="font-display text-4xl md:text-5xl mb-4 text-balance">Tell us about your celebration.</h2>
+            <p className="text-cream/80">Share a few details and we'll confirm availability. Prefer to chat? Book on WhatsApp.</p>
+          </div>
+
+          {success ? (
+            <div data-testid="booking-success" className="bg-cream text-charcoal rounded-3xl p-10 max-w-2xl">
+              <div className="w-14 h-14 rounded-full bg-gold text-maroon-deep flex items-center justify-center mb-5">
+                <CheckCircle2 size={28} />
+              </div>
+              <h3 className="font-display text-3xl text-maroon-deep mb-3">Thank you — we've got it.</h3>
+              <p className="text-charcoal-soft mb-6">
+                Our team will call you back within a day at <span className="font-medium text-charcoal">{form.phone}</span> to confirm your <span className="font-medium">{form.function_type.toLowerCase()}</span> on <span className="font-medium">{form.date}</span>.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a data-testid="booking-success-wa" href={waHref} target="_blank" rel="noreferrer" className="btn-whatsapp">
+                  <MessageCircle size={16} /> Chat on WhatsApp
+                </a>
+                <button data-testid="booking-reset" onClick={() => { setSuccess(false); setForm(initialForm); }} className="btn-outline-cream !text-maroon !border-maroon">
+                  Send another enquiry
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={submit} className="grid lg:grid-cols-2 gap-10" data-testid="booking-form">
+              <div className="bg-cream/5 backdrop-blur rounded-3xl p-6 md:p-8 border border-cream/10 space-y-5">
+                <Field label="Function type">
+                  <select
+                    data-testid="field-function-type"
+                    className="input-dark"
+                    value={form.function_type}
+                    onChange={onChange("function_type")}
+                  >
+                    {FUNCTION_TYPES.map((t) => (<option key={t}>{t}</option>))}
+                  </select>
+                </Field>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <Field label="Date">
+                    <input data-testid="field-date" type="date" required className="input-dark" value={form.date} onChange={onChange("date")} />
+                  </Field>
+                  <Field label="Time">
+                    <input data-testid="field-time" type="time" required className="input-dark" value={form.time} onChange={onChange("time")} />
+                  </Field>
+                </div>
+                <Field label="Number of guests">
+                  <input data-testid="field-guests" type="number" min="1" placeholder="e.g., 120" required className="input-dark" value={form.guests} onChange={onChange("guests")} />
+                </Field>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <Field label="Your name">
+                    <input data-testid="field-name" type="text" placeholder="Full name" required className="input-dark" value={form.name} onChange={onChange("name")} />
+                  </Field>
+                  <Field label="Phone">
+                    <input data-testid="field-phone" type="tel" placeholder="+91 XXXXX XXXXX" required className="input-dark" value={form.phone} onChange={onChange("phone")} />
+                  </Field>
+                </div>
+                <Field label="Anything else? (optional)">
+                  <textarea data-testid="field-message" rows="3" className="input-dark resize-none" value={form.message} onChange={onChange("message")} placeholder="Menu preferences, decor needs, dietary notes…" />
+                </Field>
+
+                {errorMsg && <div data-testid="booking-error" className="text-sm text-gold">{errorMsg}</div>}
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button data-testid="booking-submit" type="submit" disabled={submitting} className="btn-gold text-base disabled:opacity-70">
+                    {submitting ? "Sending…" : "Submit Enquiry"}
+                  </button>
+                  <a data-testid="booking-wa" href={waHref} target="_blank" rel="noreferrer" className="btn-whatsapp">
+                    <MessageCircle size={16} /> Book on WhatsApp
+                  </a>
+                </div>
+                <p className="text-xs text-cream/60">By enquiring, you agree that our team may contact you back on this number.</p>
+              </div>
+
+              <aside className="hidden lg:block reveal">
+                <div className="sticky top-28 rounded-3xl overflow-hidden">
+                  <img src={HALL_GALLERY[3].src} alt="Hall decorated for a celebration" className="w-full h-[520px] object-cover" />
+                </div>
+              </aside>
+            </form>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function Field({ label, children }) {
+  return (
+    <label className="block">
+      <span className="text-xs tracking-[0.25em] uppercase text-cream/70 mb-1.5 block">{label}</span>
+      {children}
+      <style>{`
+        .input-dark { width: 100%; padding: 0.85rem 1rem; border-radius: 0.9rem; background: rgba(251,249,246,0.06); color: #FBF9F6;
+          border: 1px solid rgba(251,249,246,0.16); font-family: 'DM Sans', sans-serif; outline: none; transition: border-color .2s, background-color .2s; }
+        .input-dark::placeholder { color: rgba(251,249,246,0.45); }
+        .input-dark:focus { border-color: #D4AF37; background: rgba(251,249,246,0.1); }
+        .input-dark[type="date"]::-webkit-calendar-picker-indicator, .input-dark[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(0.7); cursor: pointer; }
+      `}</style>
+    </label>
+  );
+}
