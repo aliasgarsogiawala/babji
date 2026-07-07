@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import {
-  MapPin, Phone, Clock, Users, Utensils, Sparkles, CheckCircle2, MessageCircle, PartyPopper, Play,
+  MapPin, Phone, Clock, Users, Utensils, Sparkles, CheckCircle2, MessageCircle, PartyPopper, Play, Volume2, VolumeX,
 } from "lucide-react";
 import { SITE, HALL_GALLERY } from "@/lib/site";
 import { useReveal } from "@/hooks/useReveal";
@@ -96,27 +96,9 @@ export default function Hall() {
 
   return (
     <div data-testid="hall-page" className="pt-20">
-      {/* HERO */}
+      {/* HERO — hall function video plays in background continuously */}
       <section className="relative">
-        <div className="relative h-[60vh] min-h-[420px] overflow-hidden">
-          <img
-            src="https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/dewhusvo_crowded.jpg"
-            alt="Babji hall in full swing during a function"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-maroon-deep/60 via-maroon-deep/40 to-maroon-deep/85" />
-          <div className="grain absolute inset-0" />
-          <div className="relative max-w-5xl mx-auto px-5 lg:px-8 h-full flex flex-col justify-end pb-16 text-cream">
-            <div className="gold-divider mb-5 max-w-xs"><span>The Hall</span></div>
-            <h1 className="font-display text-5xl md:text-7xl leading-[1.05] mb-4 text-balance">
-              Our hall — set for your celebration.
-            </h1>
-            <p className="max-w-2xl text-cream/85 text-lg">
-              A warm, decor-friendly hall in Sitafalwadi, Mazgaon — with on-site catering from
-              the same family kitchen you already love.
-            </p>
-          </div>
-        </div>
+        <HallHeroBackground />
       </section>
 
       {/* DETAILS */}
@@ -139,38 +121,29 @@ export default function Hall() {
         </div>
       </section>
 
-      {/* HALL GALLERY */}
+      {/* HALL GALLERY — photos only (video plays continuously in the hero above) */}
       <section className="bg-cream-warm">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20">
           <div className="mb-10 reveal">
             <div className="gold-divider mb-4 justify-start max-w-xs"><span>The Space</span></div>
             <h2 className="font-display text-4xl md:text-5xl text-maroon-deep">Take a look inside.</h2>
-            <p className="text-charcoal-soft mt-3 max-w-xl">From full-house dinners to family thaals — real photos and video from Babji Hall.</p>
+            <p className="text-charcoal-soft mt-3 max-w-xl">From full-house dinners to family thaals — real photos from Babji Hall.</p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-            {HALL_GALLERY.map((item, i) => {
-              const wrapperClass = `reveal overflow-hidden rounded-2xl relative bg-charcoal ${
-                i === 0 ? "md:row-span-2 md:col-span-2" : ""
-              }`;
-              const mediaHeight = i === 0 ? "h-[320px] md:h-full md:min-h-[520px]" : "h-56 md:h-72";
-              if (item.type === "video") {
-                return (
-                  <div key={item.src} className={wrapperClass} data-testid={`hall-media-${i}`}>
-                    <HallVideoTile src={item.src} poster={item.poster} alt={item.alt} heightClass={mediaHeight} />
-                  </div>
-                );
-              }
-              return (
-                <div key={item.src} className={wrapperClass} data-testid={`hall-media-${i}`}>
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    className={`w-full ${mediaHeight} object-cover hover:scale-105 transition-transform duration-700`}
-                    loading="lazy"
-                  />
-                </div>
-              );
-            })}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 md:auto-rows-[280px]">
+            {HALL_GALLERY.map((item, i) => (
+              <div
+                key={item.src}
+                data-testid={`hall-media-${i}`}
+                className={`reveal overflow-hidden rounded-2xl relative bg-charcoal ${i === 0 ? "md:row-span-2 md:col-span-2" : ""}`}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -328,7 +301,7 @@ export default function Hall() {
 
               <aside className="hidden lg:block reveal">
                 <div className="sticky top-28 rounded-3xl overflow-hidden">
-                  <img src={HALL_GALLERY[3].src} alt="Hall decorated for a celebration" className="w-full h-[520px] object-cover" />
+                  <img src={HALL_GALLERY[2].src} alt="Community thaal at Babji Hall" className="w-full h-[520px] object-cover" />
                 </div>
               </aside>
             </form>
@@ -356,6 +329,86 @@ function Field({ label, children }) {
   );
 }
 
+
+function HallHeroBackground() {
+  const videoRef = useRef(null);
+  const [muted, setMuted] = useState(true);
+  const [showTip, setShowTip] = useState(true);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.play().catch(() => {});
+    // Hide the "tap for sound" tip after a few seconds
+    const t = setTimeout(() => setShowTip(false), 6000);
+    return () => clearTimeout(t);
+  }, []);
+
+  const toggleMute = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    const next = !v.muted;
+    v.muted = next;
+    setMuted(next);
+    if (!next) {
+      // ensure it keeps playing after unmuting
+      v.play().catch(() => {
+        v.muted = true;
+        setMuted(true);
+      });
+    }
+    setShowTip(false);
+  };
+
+  return (
+    <div className="relative h-[70vh] min-h-[500px] overflow-hidden bg-maroon-deep">
+      <video
+        ref={videoRef}
+        src={SITE.hallVideo}
+        poster="https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/dewhusvo_crowded.jpg"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        className="absolute inset-0 w-full h-full object-cover"
+        aria-label="Live function at Babji Hall"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-maroon-deep/70 via-maroon-deep/45 to-maroon-deep/90" />
+      <div className="grain absolute inset-0" />
+
+      <div className="relative max-w-5xl mx-auto px-5 lg:px-8 h-full flex flex-col justify-end pb-16 text-cream">
+        <div className="gold-divider mb-5 max-w-xs"><span>The Hall</span></div>
+        <h1 className="font-display text-5xl md:text-7xl leading-[1.05] mb-4 text-balance">
+          Our hall — set for your celebration.
+        </h1>
+        <p className="max-w-2xl text-cream/85 text-lg">
+          A warm, decor-friendly hall in Sitafalwadi, Mazgaon — with on-site catering from
+          the same family kitchen you already love.
+        </p>
+      </div>
+
+      {/* Unmute toggle */}
+      <button
+        onClick={toggleMute}
+        data-testid="hall-hero-mute-toggle"
+        aria-label={muted ? "Unmute video" : "Mute video"}
+        className="absolute top-24 right-5 lg:top-28 lg:right-8 w-12 h-12 rounded-full bg-black/50 backdrop-blur text-cream flex items-center justify-center hover:bg-black/70 transition-colors ring-1 ring-cream/20"
+      >
+        {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+      </button>
+      {showTip && muted && (
+        <button
+          onClick={toggleMute}
+          className="absolute top-24 right-20 lg:top-28 lg:right-24 hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-full bg-black/45 text-cream text-xs backdrop-blur hover:bg-black/60 transition-colors animate-fade-in"
+        >
+          <Volume2 size={12} /> Tap for sound
+        </button>
+      )}
+    </div>
+  );
+}
 
 function HallVideoTile({ src, poster, alt, heightClass }) {
   const ref = useRef(null);

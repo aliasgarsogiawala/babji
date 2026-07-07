@@ -72,10 +72,9 @@ export const FOOD_GALLERY = [
   { src: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=70", alt: "Grilled tandoori spread" },
 ];
 
-// Hall gallery — real owner-provided photos + hall video.
+// Hall gallery — real owner-provided photos only (video is used in the hero background).
 export const HALL_GALLERY = [
   { type: "image", src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/dewhusvo_crowded.jpg", alt: "Babji hall during a full-house dinner service" },
-  { type: "video", src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/cvgzq65u_198676%20%281%29.mp4", poster: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/1cmjudit_images%20%281%29.jpg", alt: "A live function at Babji Hall" },
   { type: "image", src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/c9et39tr_hall%2012.jpg", alt: "Hall interior set with royal blue carpet" },
   { type: "image", src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/1cmjudit_images%20%281%29.jpg", alt: "Community thaal gathering at Babji Hall" },
 ];
