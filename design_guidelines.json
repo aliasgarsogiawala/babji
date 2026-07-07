@@ -1,0 +1,100 @@
+{
+  "theme": "light",
+  "archetype": "Organic & Earthy / Luxury",
+  "typography": {
+    "heading": "Cormorant Garamond",
+    "body": "DM Sans",
+    "rules": [
+      "Use Cormorant Garamond for elegant serif display headings (H1-H3).",
+      "Use DM Sans for clean, legible body text and smaller UI elements.",
+      "Apply tracking-tight to major headings."
+    ]
+  },
+  "colors": {
+    "primary": "#6B2D31",
+    "primary_hover": "#501D21",
+    "secondary": "#D4AF37",
+    "secondary_hover": "#B49129",
+    "background": "#FBF9F6",
+    "surface": "#FFFFFF",
+    "text": {
+      "main": "#2C2C2C",
+      "muted": "#5C5C5C",
+      "light": "#FBF9F6"
+    },
+    "border": "#E8E1D5"
+  },
+  "layout": {
+    "spacing": "Generous spacing. Use p-8, p-12, p-16 for section padding.",
+    "container": "max-w-7xl mx-auto for general content.",
+    "border_radius": "Soft rounded corners (rounded-2xl) for cards and images."
+  },
+  "motion": {
+    "scroll": "Lenis smooth scroll is required.",
+    "hover": "Tasteful, subtle hover states (e.g., -translate-y-1, shadow-lg for cards).",
+    "hero_video": "Scroll-scrubbed cinematic hero video (progress-driven). Text updates based on scroll progress.",
+    "accessibility": "Respect prefers-reduced-motion, provide simple fallback for scroll-scrubbed video."
+  },
+  "components": {
+    "cards": "Soft rounded edges, minimal border (1px solid #E8E1D5) or subtle ambient shadow.",
+    "buttons": "Primary: Deep Maroon background, cream text. Secondary: Outline warm gold. Use full width on mobile."
+  },
+  "media": {
+    "hero_video": "https://customer-assets.emergentagent.com/job_a764dbb0-40a6-4d2e-8613-654ecab78d05/artifacts/5t0w1uxc_251512.mp4",
+    "interview_video": "https://customer-assets.emergentagent.com/job_a764dbb0-40a6-4d2e-8613-654ecab78d05/artifacts/9lazzf1k_474324.mp4",
+    "galleries": {
+      "food": [
+        "https://images.unsplash.com/photo-1588644525273-f37b60d78512",
+        "https://images.unsplash.com/photo-1555244162-803834f70033",
+        "https://images.unsplash.com/photo-1585937421612-70a008356fbe",
+        "https://images.unsplash.com/photo-1728910156510-77488f19b152"
+      ],
+      "hall": [
+        "https://images.unsplash.com/photo-1761110787206-2cc164e4913c",
+        "https://images.pexels.com/photos/30311728/pexels-photo-30311728.jpeg",
+        "https://images.pexels.com/photos/4717526/pexels-photo-4717526.jpeg"
+      ],
+      "people": [
+        "https://images.unsplash.com/photo-1578496780896-7081cc23c111"
+      ]
+    }
+  },
+  "pages": {
+    "home": {
+      "hero": "Scroll-scrubbed cinematic hero video (portrait 1080x1920) with progress-driven headlines: 'Babji Caterers & Hall' -> 'Food your family will remember.' -> 'Celebrations, catered with love — Mazgaon, Mumbai.' -> CTA 'Book Your Function'. Must have light overlay (e.g., bg-black/40) for text contrast.",
+      "intro_strip": "Stat chips showing experience, events hosted. Soft background.",
+      "our_story": "Portrait interview video (tap-to-play with sound). Add custom play button overlay.",
+      "what_we_do": "Two soft rounded cards (Catering, The Hall) with images and CTAs.",
+      "gallery": "Highlights gallery combining food and hall images.",
+      "testimonials": "Row of testimonials from happy families. Use warm typography.",
+      "cta": "Bottom CTA band."
+    },
+    "catering": {
+      "header": "Elegant header with serif typography.",
+      "tags": "Pills for event types (Wedding, Corporate, etc).",
+      "packages": "3 package cards (Classic/Signature/Premium) with placeholder prices. Use maroon and gold accents.",
+      "gallery": "Dishes gallery using provided food URLs. Masonry or clean grid.",
+      "how_it_works": "3 steps layout (e.g., 1. Consultation, 2. Tasting, 3. Event)."
+    },
+    "hall": {
+      "hero": "Hero image/video showcasing the luxury hall.",
+      "details": "Capacity, amenities displayed elegantly with icons.",
+      "gallery": "Hall gallery using provided hall URLs.",
+      "location": "Google Map embed + address (Mazgaon, Mumbai 400010) + phone number.",
+      "booking_form": "Function type, date, time, guests, name, phone. Must have a success state and 'Book on WhatsApp' deep-link button."
+    },
+    "shared": {
+      "nav": "Sticky top nav with 'Book Now' CTA. Transparent to solid on scroll.",
+      "footer": "Shared footer with dark background (Deep Maroon or Charcoal) and light text."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Implement using purely .js/.jsx (no TypeScript).",
+    "Use standard Tailwind CSS classes. Extend tailwind.config.js with the provided colors (maroon, gold, cream, charcoal).",
+    "Integrate Lenis for smooth scrolling globally.",
+    "Ensure 'prefers-reduced-motion' handles the scroll video gracefully (e.g., fallback to simple looping video).",
+    "ALL interactive elements (buttons, links, inputs) MUST include data-testid attributes (e.g., data-testid='book-now-button').",
+    "Do not use placeholder image services like via.placeholder.com. Use the provided Unsplash/Pexels URLs strictly.",
+    "Implement scroll-scrubbed hero video using framer-motion useScroll to tie video playback progress to scroll position."
+  ]
+}
