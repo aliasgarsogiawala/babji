@@ -170,11 +170,31 @@ export default function Hall() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3"><Clock className="text-maroon" size={18} />{SITE.hours}</div>
-                <a href={`tel:${SITE.phoneTel}`} data-testid="hall-phone" className="flex items-center gap-3 hover:text-maroon transition-colors">
-                  <Phone className="text-maroon" size={18} />{SITE.phoneDisplay}
-                </a>
+
+                <div className="pt-2">
+                  <div className="text-xs tracking-[0.3em] uppercase text-gold-deep mb-3">Speak to the Owners</div>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {SITE.owners.map((o, i) => (
+                      <div key={o.name} data-testid={`owner-card-${i}`} className="card-warm p-4">
+                        <div className="font-display text-xl text-maroon-deep leading-tight">{o.name}</div>
+                        <div className="text-xs text-charcoal-soft mb-2">{o.role}</div>
+                        <a href={`tel:${o.phoneTel}`} data-testid={`owner-call-${i}`} className="flex items-center gap-2 text-sm text-charcoal hover:text-maroon transition-colors">
+                          <Phone size={14} className="text-maroon" />{o.phoneDisplay}
+                        </a>
+                        <a
+                          data-testid={`owner-wa-${i}`}
+                          href={`https://wa.me/${o.whatsapp}?text=${encodeURIComponent("Hi Babji! I'd like to enquire about a function at the hall.")}`}
+                          target="_blank" rel="noreferrer"
+                          className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#0f9d58] hover:underline"
+                        >
+                          <MessageCircle size={12} /> WhatsApp {o.name.split(" ")[0]}
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <p className="text-xs text-charcoal-soft mt-6">Phone & WhatsApp numbers are placeholders — owner to replace with real details before launch.</p>
+              <p className="text-xs text-charcoal-soft mt-6">Reach either brother — Kasim (elder) or Burhan (younger). Both handle bookings.</p>
             </div>
             <div className="reveal rounded-3xl overflow-hidden border border-cream-warm shadow-xl aspect-video">
               <iframe

@@ -41,9 +41,14 @@ export default function Footer() {
             </div>
           </div>
           <div className="flex items-center gap-3 text-sm text-cream/85"><Clock size={16} className="text-gold" />{SITE.hours}</div>
-          <a href={`tel:${SITE.phoneTel}`} data-testid="footer-phone" className="flex items-center gap-3 text-sm text-cream/85 hover:text-gold transition-colors">
-            <Phone size={16} className="text-gold" />{SITE.phoneDisplay}
-          </a>
+          <div className="pt-1 space-y-1.5">
+            {SITE.owners.map((o, i) => (
+              <a key={o.name} href={`tel:${o.phoneTel}`} data-testid={`footer-owner-${i}`} className="flex items-center gap-3 text-sm text-cream/85 hover:text-gold transition-colors">
+                <Phone size={14} className="text-gold" />
+                <span><span className="text-cream">{o.name.split(" ")[0]}</span> · {o.phoneDisplay}</span>
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="space-y-3">
@@ -59,7 +64,7 @@ export default function Footer() {
       <div className="relative border-t border-cream/15">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/60">
           <div>© {year} Babji Caterers & Hall. Made with love in Mazgaon.</div>
-          <div>Placeholder phone & WhatsApp — owner to replace before launch.</div>
+          <div>Kasim: +91 89760 86766 · Burhan: +91 96640 74104</div>
         </div>
       </div>
     </footer>

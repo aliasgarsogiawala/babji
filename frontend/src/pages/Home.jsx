@@ -1,8 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
-import { ChefHat, Building2, Star, ArrowRight } from "lucide-react";
+import { ChefHat, Building2, Star, ArrowRight, Flame } from "lucide-react";
 import ScrollHero from "@/components/ScrollHero";
 import InterviewPlayer from "@/components/InterviewPlayer";
-import { SITE, FOOD_GALLERY, HALL_GALLERY, HIGHLIGHTS, TESTIMONIALS } from "@/lib/site";
+import { SITE, FOOD_GALLERY, HALL_GALLERY, HIGHLIGHTS, TESTIMONIALS, SIGNATURE_DISHES } from "@/lib/site";
 import { useReveal } from "@/hooks/useReveal";
 
 export default function Home() {
@@ -103,6 +103,59 @@ export default function Home() {
                 <p className="text-cream/85 max-w-md mb-4">Our own hall in Mazgaon — a warm, decor-friendly space perfect for pre-wedding & family functions.</p>
                 <span className="inline-flex items-center gap-2 text-gold">See the hall & book <ArrowRight size={16} /></span>
               </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SIGNATURE DISHES — real Babji favourites */}
+      <section className="bg-cream">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20">
+          <div className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6 reveal">
+            <div>
+              <div className="gold-divider mb-4 justify-start max-w-xs"><span>Signature Dishes</span></div>
+              <h2 className="font-display text-4xl md:text-5xl text-maroon-deep leading-tight">
+                The three we sell out <span className="italic text-gold-deep">every time.</span>
+              </h2>
+            </div>
+            <p className="text-charcoal-soft max-w-md text-lg">
+              Guests come for the biryani and stay for these — the Babji specials we've
+              been perfecting for two generations.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {SIGNATURE_DISHES.map((d, i) => (
+              <article
+                key={d.name}
+                data-testid={`signature-${i}`}
+                className="reveal group relative overflow-hidden rounded-3xl bg-charcoal"
+              >
+                <img
+                  src={d.src}
+                  alt={d.name}
+                  className="w-full h-[440px] object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                <div className="absolute top-4 left-4">
+                  <span className="chip !bg-black/40 !text-gold !border-gold/40 !backdrop-blur">
+                    <Flame size={12} /> {d.tag}
+                  </span>
+                </div>
+                <div className="absolute inset-x-0 bottom-0 p-6 text-cream">
+                  <div className="font-black tracking-tight text-cream text-3xl md:text-4xl leading-[0.95] uppercase" style={{ fontFamily: "'DM Sans', sans-serif", letterSpacing: "-0.02em" }}>
+                    {d.name}
+                  </div>
+                  <p className="text-cream/85 text-sm mt-2 max-w-sm">{d.blurb}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center reveal">
+            <Link to="/catering" data-testid="signature-see-menu" className="btn-primary text-sm">
+              See the full menu →
             </Link>
           </div>
         </div>

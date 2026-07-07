@@ -1,4 +1,4 @@
-// Central site config — placeholders clearly marked for the owner to replace.
+// Central site config — real Babji Caterers details.
 export const SITE = {
   name: "Babji Caterers & Hall",
   tagline: "Celebrations, catered with love.",
@@ -8,12 +8,18 @@ export const SITE = {
     "Sitafalwadi, Mazgaon",
     "Mumbai 400010, Maharashtra",
   ],
-  // Placeholder — OWNER TO REPLACE
-  phoneDisplay: "+91 99999 99999",
-  phoneTel: "+919999999999",
-  whatsappNumber: "919999999999", // wa.me digits only, OWNER TO REPLACE
+
+  // Two brothers who run Babji — real numbers.
+  owners: [
+    { name: "Kasim Vadiwala", role: "Elder brother · Owner", phoneDisplay: "+91 89760 86766", phoneTel: "+918976086766", whatsapp: "918976086766" },
+    { name: "Burhan Vadiwala", role: "Younger brother · Owner", phoneDisplay: "+91 96640 74104", phoneTel: "+919664074104", whatsapp: "919664074104" },
+  ],
+  // Primary contact = elder brother, Kasim.
+  phoneDisplay: "+91 89760 86766",
+  phoneTel: "+918976086766",
+  whatsappNumber: "918976086766",
   email: "hello@babjicaterers.example",
-  foundedYear: "1985", // OWNER TO REPLACE
+  foundedYear: "1985", // OWNER TO REPLACE if different
   hours: "Open daily · 10:00 AM – 10:00 PM",
 
   // Google Maps embed (public, no API key) — Mazgaon, Mumbai area
@@ -28,12 +34,34 @@ export const SITE = {
     "https://customer-assets.emergentagent.com/job_a764dbb0-40a6-4d2e-8613-654ecab78d05/artifacts/9lazzf1k_474324.mp4",
 };
 
+// Real signature dishes from Babji Caterers (owner-provided photos).
+export const SIGNATURE_DISHES = [
+  {
+    src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/4prjp9p3_587624.jpg.jpeg",
+    name: "Babji Special Tandoori Fried Fish",
+    tag: "House Special",
+    blurb: "Whole fish, tandoor-charred and hand-spiced. Served with mint & lime.",
+  },
+  {
+    src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/l4585ujf_63208.jpg.jpeg",
+    name: "Chicken Rollet",
+    tag: "Sold Out Regularly",
+    blurb: "Hand-rolled chicken, seared to a golden crust, plated on crisp greens.",
+  },
+  {
+    src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/uw25rrk8_74367.jpg.jpeg",
+    name: "Sizzler in Pink Cream",
+    tag: "Guest Favourite",
+    blurb: "House-recipe pink cream sizzler — a Babji showstopper for celebrations.",
+  },
+];
+
 export const FOOD_GALLERY = [
+  { src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/4prjp9p3_587624.jpg.jpeg", alt: "Babji Special Tandoori Fried Fish" },
+  { src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/l4585ujf_63208.jpg.jpeg", alt: "Chicken rollet on fresh salad" },
+  { src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/uw25rrk8_74367.jpg.jpeg", alt: "Pink cream sizzler by Babji" },
   { src: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=70", alt: "Aromatic biryani platter" },
   { src: "https://images.unsplash.com/photo-1588644525273-f37b60d78512?auto=format&fit=crop&w=900&q=70", alt: "Indian thaal spread with breads and curries" },
-  { src: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=70", alt: "Sizzling kebabs on a silver platter" },
-  { src: "https://images.unsplash.com/photo-1728910156510-77488f19b152?auto=format&fit=crop&w=900&q=70", alt: "Vegetarian curries in copper bowls" },
-  { src: "https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=900&q=70", alt: "Colourful appetiser platter" },
   { src: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=70", alt: "Grilled tandoori spread" },
 ];
 
@@ -47,11 +75,11 @@ export const HALL_GALLERY = [
 ];
 
 export const HIGHLIGHTS = [
-  { src: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=70", alt: "Grilled kebabs" },
+  { src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/4prjp9p3_587624.jpg.jpeg", alt: "Tandoori fried fish" },
   { src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=70", alt: "Decorated hall" },
-  { src: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=70", alt: "Biryani plate" },
+  { src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/l4585ujf_63208.jpg.jpeg", alt: "Chicken rollet" },
   { src: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=70", alt: "Reception decor" },
-  { src: "https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=900&q=70", alt: "Appetisers" },
+  { src: "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/uw25rrk8_74367.jpg.jpeg", alt: "Pink cream sizzler" },
   { src: "https://images.unsplash.com/photo-1478146059778-26028b07395a?auto=format&fit=crop&w=900&q=70", alt: "Banquet interior" },
 ];
 
