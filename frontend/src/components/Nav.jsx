@@ -44,8 +44,15 @@ export default function Nav() {
       }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-5 lg:px-8 h-16 lg:h-20">
-        <Link to="/" data-testid="nav-logo" className="flex items-center gap-2 group">
-          <span className="w-9 h-9 rounded-full bg-maroon text-cream flex items-center justify-center font-display text-xl leading-none">B</span>
+        <Link to="/" data-testid="nav-logo" className="flex items-center gap-3 group">
+          <span className="w-11 h-11 rounded-full overflow-hidden bg-[#0f3a2e] shadow-[0_6px_16px_-8px_rgba(15,58,46,0.5)] flex-none ring-1 ring-gold/40">
+            <img
+              src={SITE.brandLogo}
+              alt="Babji Caterers logo"
+              className="w-full h-full object-cover scale-[2.1] object-[50%_38%]"
+              loading="eager"
+            />
+          </span>
           <span className="hidden sm:flex flex-col leading-tight">
             <span className="font-display text-xl text-maroon-deep">Babji</span>
             <span className="text-[0.65rem] tracking-[0.25em] uppercase text-charcoal-soft">Caterers & Hall</span>

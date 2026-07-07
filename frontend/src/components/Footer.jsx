@@ -13,11 +13,13 @@ export default function Footer() {
       <div className="grain absolute inset-0" />
       <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-16 grid gap-12 lg:grid-cols-4">
         <div className="lg:col-span-2 space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="w-11 h-11 rounded-full bg-gold text-maroon-deep flex items-center justify-center font-display text-2xl leading-none">B</span>
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#0f3a2e] ring-1 ring-gold/40 shadow-lg">
+              <img src={SITE.brandLogo} alt="Babji Caterers logo" className="w-full h-full object-cover scale-[2.1] object-[50%_38%]" />
+            </div>
             <div>
-              <div className="font-display text-2xl">Babji Caterers & Hall</div>
-              <div className="text-xs tracking-[0.3em] uppercase text-cream/70">Mazgaon · Mumbai</div>
+              <div className="font-display text-3xl leading-none">Babji Caterers & Hall</div>
+              <div className="text-xs tracking-[0.3em] uppercase text-cream/70 mt-1">Since {SITE.foundedYear} · Mazgaon, Mumbai</div>
             </div>
           </div>
           <p className="text-cream/80 max-w-md text-sm leading-relaxed">

@@ -144,10 +144,13 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-6 text-cream">
-                  <div className="font-black tracking-tight text-cream text-3xl md:text-4xl leading-[0.95] uppercase" style={{ fontFamily: "'DM Sans', sans-serif", letterSpacing: "-0.02em" }}>
+                  <div
+                    className="font-display text-cream text-4xl md:text-5xl leading-[1.02] italic"
+                    style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 600, letterSpacing: "-0.01em", textShadow: "0 2px 12px rgba(0,0,0,0.55)" }}
+                  >
                     {d.name}
                   </div>
-                  <p className="text-cream/85 text-sm mt-2 max-w-sm">{d.blurb}</p>
+                  <p className="text-cream/85 text-sm mt-3 max-w-sm">{d.blurb}</p>
                 </div>
               </article>
             ))}

@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import {
-  MapPin, Phone, Clock, Users, Utensils, Sparkles, CheckCircle2, MessageCircle, PartyPopper,
+  MapPin, Phone, Clock, Users, Utensils, Sparkles, CheckCircle2, MessageCircle, PartyPopper, Play,
 } from "lucide-react";
 import { SITE, HALL_GALLERY } from "@/lib/site";
 import { useReveal } from "@/hooks/useReveal";
@@ -13,8 +13,14 @@ const API = `${BACKEND_URL}/api`;
 
 const FUNCTION_TYPES = [
   "Wedding",
-  "Pre-wedding function",
+  "Pre-wedding dinner or lunch",
+  "Shitabi",
+  "Muslim / Bohra event",
+  "Birthday celebration",
   "Family function",
+  "Get-together party",
+  "Religious / community event",
+  "Corporate lunch",
   "Other",
 ];
 
@@ -79,12 +85,13 @@ export default function Hall() {
     `Hi Babji Caterers, I'd like to book the hall.\nFunction: ${form.function_type}\nDate: ${form.date || "TBD"}\nTime: ${form.time || "TBD"}\nGuests: ${form.guests || "TBD"}\nName: ${form.name || "—"}`
   );
   const waHref = `https://wa.me/${SITE.whatsappNumber}?text=${waMessage}`;
+  const ownerWa = (o) => `https://wa.me/${o.whatsapp}?text=${waMessage}`;
 
   const includes = [
-    { icon: Users, title: "Warm capacity for family functions", body: "Seats — placeholder for owner (e.g., 150 seated · 250 standing)." },
-    { icon: Utensils, title: "On-site catering", body: "Our own kitchen catering — no outside vendor headache." },
-    { icon: Sparkles, title: "Decor-friendly", body: "Bring your own decorator or use our trusted partners." },
-    { icon: PartyPopper, title: "Best for pre-wedding & family", body: "Mehendi, sangeet, birthdays, community thaals & more." },
+    { icon: Users, title: "Warm capacity for family functions", body: "Set for family thaals, pre-wedding dinners and community events — with room to breathe." },
+    { icon: Utensils, title: "On-site catering", body: "Our own Babji kitchen — no outside vendor headache. From nikah menus to Bohra thaals." },
+    { icon: Sparkles, title: "Decor-friendly", body: "Bring your own decorator or use our trusted partners. Stage, mehendi & flower setups welcome." },
+    { icon: PartyPopper, title: "Made for celebrations", body: "Shitabi, sangeet, mehendi, birthdays, get-togethers & Muslim / Bohra community events." },
   ];
 
   return (
@@ -93,8 +100,8 @@ export default function Hall() {
       <section className="relative">
         <div className="relative h-[60vh] min-h-[420px] overflow-hidden">
           <img
-            src={HALL_GALLERY[0].src}
-            alt="Babji hall set for a celebration"
+            src="https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/dewhusvo_crowded.jpg"
+            alt="Babji hall in full swing during a function"
             className="absolute inset-0 w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-maroon-deep/60 via-maroon-deep/40 to-maroon-deep/85" />
@@ -138,18 +145,32 @@ export default function Hall() {
           <div className="mb-10 reveal">
             <div className="gold-divider mb-4 justify-start max-w-xs"><span>The Space</span></div>
             <h2 className="font-display text-4xl md:text-5xl text-maroon-deep">Take a look inside.</h2>
+            <p className="text-charcoal-soft mt-3 max-w-xl">From full-house dinners to family thaals — real photos and video from Babji Hall.</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-            {HALL_GALLERY.map((img, i) => (
-              <div key={img.src} className={`reveal overflow-hidden rounded-2xl ${i === 0 ? "md:row-span-2 md:col-span-2" : ""}`}>
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  className={`w-full ${i === 0 ? "h-[300px] md:h-full min-h-[400px]" : "h-56 md:h-64"} object-cover hover:scale-105 transition-transform duration-700`}
-                  loading="lazy"
-                />
-              </div>
-            ))}
+            {HALL_GALLERY.map((item, i) => {
+              const wrapperClass = `reveal overflow-hidden rounded-2xl relative bg-charcoal ${
+                i === 0 ? "md:row-span-2 md:col-span-2" : ""
+              }`;
+              const mediaHeight = i === 0 ? "h-[320px] md:h-full md:min-h-[520px]" : "h-56 md:h-72";
+              if (item.type === "video") {
+                return (
+                  <div key={item.src} className={wrapperClass} data-testid={`hall-media-${i}`}>
+                    <HallVideoTile src={item.src} poster={item.poster} alt={item.alt} heightClass={mediaHeight} />
+                  </div>
+                );
+              }
+              return (
+                <div key={item.src} className={wrapperClass} data-testid={`hall-media-${i}`}>
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className={`w-full ${mediaHeight} object-cover hover:scale-105 transition-transform duration-700`}
+                    loading="lazy"
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -283,9 +304,24 @@ export default function Hall() {
                   <button data-testid="booking-submit" type="submit" disabled={submitting} className="btn-gold text-base disabled:opacity-70">
                     {submitting ? "Sending…" : "Submit Enquiry"}
                   </button>
-                  <a data-testid="booking-wa" href={waHref} target="_blank" rel="noreferrer" className="btn-whatsapp">
-                    <MessageCircle size={16} /> Book on WhatsApp
-                  </a>
+                </div>
+
+                <div className="pt-3">
+                  <div className="text-xs tracking-[0.3em] uppercase text-cream/70 mb-2">Or book directly on WhatsApp</div>
+                  <div className="flex flex-wrap gap-2">
+                    {SITE.owners.map((o, i) => (
+                      <a
+                        key={o.whatsapp}
+                        data-testid={i === 0 ? "booking-wa" : `booking-wa-${i}`}
+                        href={ownerWa(o)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-whatsapp !py-2.5 !px-4 text-sm"
+                      >
+                        <MessageCircle size={15} /> WhatsApp {o.name.split(" ")[0]}
+                      </a>
+                    ))}
+                  </div>
                 </div>
                 <p className="text-xs text-cream/60">By enquiring, you agree that our team may contact you back on this number.</p>
               </div>
@@ -313,8 +349,63 @@ function Field({ label, children }) {
           border: 1px solid rgba(251,249,246,0.16); font-family: 'DM Sans', sans-serif; outline: none; transition: border-color .2s, background-color .2s; }
         .input-dark::placeholder { color: rgba(251,249,246,0.45); }
         .input-dark:focus { border-color: #D4AF37; background: rgba(251,249,246,0.1); }
+        .input-dark option { color: #2C2C2C; background: #FBF9F6; }
         .input-dark[type="date"]::-webkit-calendar-picker-indicator, .input-dark[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(0.7); cursor: pointer; }
       `}</style>
     </label>
+  );
+}
+
+
+function HallVideoTile({ src, poster, alt, heightClass }) {
+  const ref = useRef(null);
+  const [playing, setPlaying] = useState(false);
+
+  const start = (e) => {
+    e.stopPropagation();
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    const p = v.play();
+    if (p && p.then) {
+      p.then(() => setPlaying(true)).catch(() => {
+        v.muted = true;
+        v.play().then(() => setPlaying(true)).catch(() => {});
+      });
+    } else {
+      setPlaying(true);
+    }
+  };
+
+  return (
+    <>
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        playsInline
+        preload="metadata"
+        controls={playing}
+        onEnded={() => setPlaying(false)}
+        onPause={() => setPlaying(false)}
+        className={`w-full ${heightClass} object-cover`}
+        aria-label={alt}
+      />
+      {!playing && (
+        <button
+          onClick={start}
+          data-testid="hall-video-play"
+          className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/60 via-black/25 to-black/40 hover:from-black/40 hover:to-black/30 transition-colors"
+          aria-label="Play hall video"
+        >
+          <span className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-cream/90 text-maroon flex items-center justify-center shadow-lg">
+            <Play size={26} fill="currentColor" />
+          </span>
+          <span className="absolute bottom-4 left-4 chip !bg-black/50 !text-cream !border-cream/20">
+            <Play size={12} /> Watch a live function
+          </span>
+        </button>
+      )}
+    </>
   );
 }
