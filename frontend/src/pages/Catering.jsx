@@ -2,6 +2,8 @@ import { useNavigate } from "react-router-dom";
 import { CheckCircle2, MessageCircle, Sparkles, Utensils, CalendarCheck } from "lucide-react";
 import { FOOD_GALLERY, EVENT_TAGS, PACKAGES, SITE } from "@/lib/site";
 import { useReveal } from "@/hooks/useReveal";
+import { handleExternalClick } from "@/lib/openExternal";
+import HorizontalScroll from "@/components/HorizontalScroll";
 
 export default function Catering() {
   useReveal();
@@ -45,74 +47,80 @@ export default function Catering() {
         </div>
       </section>
 
-      {/* PACKAGES */}
+      {/* PACKAGES — teddy-style horizontal scroll */}
       <section className="bg-cream-warm">
-        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20">
-          <div className="text-center mb-14 reveal">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 pt-20 pb-6">
+          <div className="text-center mb-8 reveal">
             <div className="gold-divider mb-4 max-w-sm mx-auto"><span>Menu & Packages</span></div>
             <h2 className="font-display text-4xl md:text-5xl text-maroon-deep text-balance">Three ways to feast.</h2>
-            <p className="text-charcoal-soft mt-4 max-w-2xl mx-auto">Prices are placeholders — we'll tailor each menu to your celebration during the tasting.</p>
+            <p className="text-charcoal-soft mt-4 max-w-2xl mx-auto">Scroll to explore each package — prices are placeholders and are tailored during the tasting.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {PACKAGES.map((p) => (
-              <div
-                key={p.name}
-                data-testid={`package-${p.name.toLowerCase()}`}
-                className={`reveal card-warm p-8 flex flex-col ${p.featured ? "ring-2 ring-gold shadow-[0_20px_60px_-20px_rgba(212,175,55,0.55)]" : ""}`}
+        </div>
+        <HorizontalScroll className="bg-cream-warm">
+          {PACKAGES.map((p) => (
+            <div
+              key={p.name}
+              data-testid={`package-${p.name.toLowerCase()}`}
+              className={`card-warm p-8 flex flex-col w-[86vw] sm:w-[440px] h-[540px] ${p.featured ? "ring-2 ring-gold shadow-[0_20px_60px_-20px_rgba(212,175,55,0.55)]" : ""}`}
+            >
+              {p.featured && (
+                <span className="self-start chip !bg-gold/20 !text-gold-deep !border-gold/30 mb-4">
+                  <Sparkles size={12} /> Most loved
+                </span>
+              )}
+              <h3 className="font-display text-3xl text-maroon-deep">{p.name}</h3>
+              <p className="text-charcoal-soft mt-2 mb-6">{p.tagline}</p>
+              <div className="text-sm text-charcoal-soft mb-1">Price from</div>
+              <div className="font-display text-4xl text-maroon-deep mb-5">{p.priceFrom}<span className="text-base text-charcoal-soft"> / plate</span></div>
+              <ul className="space-y-2.5 mb-6">
+                {p.dishes.map((d) => (
+                  <li key={d} className="flex gap-3 text-sm text-charcoal">
+                    <CheckCircle2 size={18} className="text-gold-deep flex-none mt-0.5" />
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                data-testid={`package-cta-${p.name.toLowerCase()}`}
+                onClick={() => navigate("/hall#booking")}
+                className={p.featured ? "btn-gold mt-auto" : "btn-primary mt-auto"}
               >
-                {p.featured && (
-                  <span className="self-start chip !bg-gold/20 !text-gold-deep !border-gold/30 mb-4">
-                    <Sparkles size={12} /> Most loved
-                  </span>
-                )}
-                <h3 className="font-display text-3xl text-maroon-deep">{p.name}</h3>
-                <p className="text-charcoal-soft mt-2 mb-6">{p.tagline}</p>
-                <div className="text-sm text-charcoal-soft mb-4">Price from</div>
-                <div className="font-display text-4xl text-maroon-deep mb-6">{p.priceFrom}<span className="text-base text-charcoal-soft"> / plate</span></div>
-                <ul className="space-y-3 mb-8">
-                  {p.dishes.map((d) => (
-                    <li key={d} className="flex gap-3 text-sm text-charcoal">
-                      <CheckCircle2 size={18} className="text-gold-deep flex-none mt-0.5" />
-                      <span>{d}</span>
-                    </li>
-                  ))}
-                </ul>
-                <button
-                  data-testid={`package-cta-${p.name.toLowerCase()}`}
-                  onClick={() => navigate("/hall#booking")}
-                  className={p.featured ? "btn-gold mt-auto" : "btn-primary mt-auto"}
-                >
-                  Enquire for {p.name}
-                </button>
-              </div>
-            ))}
-          </div>
-          <p className="text-center text-xs text-charcoal-soft mt-6">
+                Enquire for {p.name}
+              </button>
+            </div>
+          ))}
+        </HorizontalScroll>
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 pt-6 pb-16">
+          <p className="text-center text-xs text-charcoal-soft">
             ₹ placeholders — owner to replace with final per-plate pricing.
           </p>
         </div>
       </section>
 
-      {/* SAMPLE DISHES GALLERY */}
+      {/* SAMPLE DISHES — teddy-style horizontal scroll */}
       <section className="bg-cream">
-        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 pt-20 pb-6">
           <div className="mb-10 reveal">
             <div className="gold-divider mb-4 justify-start max-w-xs"><span>Sample dishes</span></div>
             <h2 className="font-display text-4xl md:text-5xl text-maroon-deep">A taste of what we cook.</h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {FOOD_GALLERY.map((img) => (
-              <figure key={img.src} className="reveal overflow-hidden rounded-2xl group">
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  className="w-full h-64 md:h-72 object-cover group-hover:scale-105 transition-transform duration-700"
-                  loading="lazy"
-                />
-              </figure>
-            ))}
+            <p className="text-charcoal-soft mt-3 max-w-xl">Scroll horizontally through the plates we serve at Babji celebrations.</p>
           </div>
         </div>
+        <HorizontalScroll className="bg-cream">
+          {FOOD_GALLERY.map((img) => (
+            <figure key={img.src} data-testid="sample-dish-card" className="overflow-hidden rounded-3xl group relative w-[80vw] sm:w-[460px] h-[560px] bg-charcoal shadow-[0_20px_50px_-25px_rgba(80,29,33,0.35)]">
+              <img
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+              <figcaption className="absolute bottom-0 left-0 right-0 p-6 text-cream font-display text-2xl italic" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}>{img.alt}</figcaption>
+            </figure>
+          ))}
+        </HorizontalScroll>
+        <div className="h-20" />
       </section>
 
       {/* HOW IT WORKS */}
@@ -156,7 +164,8 @@ export default function Catering() {
             <a
               data-testid="catering-cta-wa"
               href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent("Hi Babji! I'd like to enquire about catering.")}`}
-              target="_blank" rel="noreferrer"
+              onClick={handleExternalClick(`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent("Hi Babji! I'd like to enquire about catering.")}`)}
+              target="_blank" rel="noopener noreferrer"
               className="btn-whatsapp"
             >
               <MessageCircle size={16} /> WhatsApp us

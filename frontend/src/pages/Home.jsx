@@ -4,6 +4,7 @@ import ScrollHero from "@/components/ScrollHero";
 import InterviewPlayer from "@/components/InterviewPlayer";
 import { SITE, FOOD_GALLERY, HALL_GALLERY, HIGHLIGHTS, TESTIMONIALS, SIGNATURE_DISHES } from "@/lib/site";
 import { useReveal } from "@/hooks/useReveal";
+import HorizontalScroll from "@/components/HorizontalScroll";
 
 export default function Home() {
   useReveal();
@@ -164,21 +165,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HIGHLIGHTS */}
+      {/* HIGHLIGHTS — teddy-style horizontal scroll */}
       <section className="bg-cream">
-        <div className="max-w-7xl mx-auto px-5 lg:px-8 pb-20">
-          <div className="mb-10 reveal">
-            <div className="gold-divider mb-4 justify-start"><span>Highlights</span></div>
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 pt-20 pb-6">
+          <div className="mb-6 reveal">
+            <div className="gold-divider mb-4 justify-start max-w-xs"><span>Highlights</span></div>
             <h2 className="font-display text-3xl md:text-4xl text-maroon-deep">Recent plates, recent celebrations.</h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-            {HIGHLIGHTS.map((img, i) => (
-              <div key={img.src} className={`reveal overflow-hidden rounded-2xl ${i === 0 ? "row-span-2 md:col-span-1" : ""}`}>
-                <img src={img.src} alt={img.alt} className={`w-full ${i === 0 ? "h-full min-h-[300px]" : "h-48 md:h-64"} object-cover hover:scale-105 transition-transform duration-700`} loading="lazy" />
-              </div>
-            ))}
+            <p className="text-charcoal-soft mt-3 max-w-xl">Scroll horizontally through a few moments from our kitchen and hall.</p>
           </div>
         </div>
+        <HorizontalScroll className="bg-cream">
+          {HIGHLIGHTS.map((img, i) => (
+            <figure key={img.src} data-testid={`highlight-card-${i}`} className="overflow-hidden rounded-3xl group relative w-[78vw] sm:w-[440px] h-[520px] bg-charcoal shadow-[0_20px_50px_-25px_rgba(80,29,33,0.35)]">
+              <img
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+              <figcaption className="absolute bottom-0 left-0 right-0 p-6 text-cream">
+                <div className="text-xs tracking-[0.25em] uppercase text-gold mb-1">Babji · Mazgaon</div>
+                <div className="font-display text-2xl md:text-3xl italic" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.55)" }}>{img.alt}</div>
+              </figcaption>
+            </figure>
+          ))}
+        </HorizontalScroll>
+        <div className="h-16" />
       </section>
 
       {/* TESTIMONIALS */}

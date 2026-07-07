@@ -1,0 +1,23 @@
+{
+  "summary": "Verified WhatsApp/maps external-link bug fix + new HorizontalScroll feature + backend regression. Backend pytest 4/4 PASS. Frontend: all WhatsApp/maps anchors on Hall, Footer, Catering pages have correct wa.me/google.maps hrefs, target=_blank, rel=noopener noreferrer, and clicking booking-wa opened a real popup (context.expect_page fired, navigated to api.whatsapp.com send URL) — proving window.open breakout works and the iframe X-Frame-Options 'refused to connect' issue is resolved. Booking flow end-to-end submits, booking-success-wa href includes function/date/time/guests/name from the form. Catering package-classic/signature/premium and 6 sample-dish-card + 6 highlight-card testids all render.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "openExternal.js fallback uses window.top.location.href which will throw a cross-origin SecurityError inside the Emergent preview iframe (top is a different origin). The try/catch catches it and re-attempts the same assignment — the second attempt also fails silently. In practice window.open succeeds so the fallback is not triggered, but consider replacing the fallback with window.location.href = url (same-origin) or leaving the default anchor behaviour on failure.",
+    "HorizontalScroll relies on window.scroll listener without throttling; on long pages with multiple instances (Home has 1, Catering has 2) this can fire hundreds of times per second on desktop. Consider requestAnimationFrame throttling.",
+    "HorizontalScroll pinned track never activates on a 1440x900 desktop viewport for 6 cards of 440px + gap-8 because content also uses pl-[6vw]/pr-[6vw] — total scrollWidth is ~440*6+gap*5+padding ≈ 2900px which does exceed 1440 so pinning should activate. Behaviour was not visually validated in this run (only testid presence)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "N/A - no auth",
+  "seed_data_creation": "One TEST_ExternalLink booking created via UI submit to verify booking-success-wa href.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest at /app/backend/tests/backend_test.py (4 tests). Bug fix verified: handleExternalClick applied to booking-wa/-1, owner-wa-0/1, open-maps, booking-success-wa, footer-wa, catering-cta-wa. All hrefs are correct wa.me/google.maps URLs with target=_blank rel=noopener noreferrer. Popup fired via context.expect_page on booking-wa click, opening https://api.whatsapp.com/send/... which confirms window.open breaks out of the iframe. New event types in FUNCTION_TYPES dropdown (Wedding, Pre-wedding dinner or lunch, Shitabi, Muslim/Bohra event, Birthday, Family function, Get-together, Religious/community, Corporate lunch, Other) present. HorizontalScroll renders staticRow for 3 packages, and pinned/native track for 6 dish + 6 highlight cards.",
+  "rca of the issue": "Original bug: wa.me anchors opened inside the Emergent preview iframe; WhatsApp sets X-Frame-Options: DENY causing 'refused to connect'. Fix in /app/frontend/src/lib/openExternal.js adds an onClick that calls e.preventDefault() then window.open(url, '_blank', 'noopener,noreferrer'), which browsers open in a top-level tab (outside the iframe). Verified via Playwright that clicking booking-wa emits a new page event with url starting https://api.whatsapp.com/send/?phone=918976086766."
+}

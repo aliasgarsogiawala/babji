@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { SITE, HALL_GALLERY } from "@/lib/site";
 import { useReveal } from "@/hooks/useReveal";
+import { handleExternalClick } from "@/lib/openExternal";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -160,7 +161,7 @@ export default function Hall() {
                   <MapPin className="text-maroon mt-1" size={18} />
                   <div>
                     {SITE.addressLines.map((l) => (<div key={l}>{l}</div>))}
-                    <a href={SITE.mapLink} target="_blank" rel="noreferrer" data-testid="open-maps" className="mt-2 inline-block text-gold-deep hover:underline">Open in Google Maps →</a>
+                    <a href={SITE.mapLink} onClick={handleExternalClick(SITE.mapLink)} target="_blank" rel="noopener noreferrer" data-testid="open-maps" className="mt-2 inline-block text-gold-deep hover:underline">Open in Google Maps →</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-3"><Clock className="text-maroon" size={18} />{SITE.hours}</div>
@@ -178,7 +179,8 @@ export default function Hall() {
                         <a
                           data-testid={`owner-wa-${i}`}
                           href={`https://wa.me/${o.whatsapp}?text=${encodeURIComponent("Hi Babji! I'd like to enquire about a function at the hall.")}`}
-                          target="_blank" rel="noreferrer"
+                          onClick={handleExternalClick(`https://wa.me/${o.whatsapp}?text=${encodeURIComponent("Hi Babji! I'd like to enquire about a function at the hall.")}`)}
+                          target="_blank" rel="noopener noreferrer"
                           className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#0f9d58] hover:underline"
                         >
                           <MessageCircle size={12} /> WhatsApp {o.name.split(" ")[0]}
@@ -227,7 +229,7 @@ export default function Hall() {
                 Our team will call you back within a day at <span className="font-medium text-charcoal">{form.phone}</span> to confirm your <span className="font-medium">{form.function_type.toLowerCase()}</span> on <span className="font-medium">{form.date}</span>.
               </p>
               <div className="flex flex-wrap gap-3">
-                <a data-testid="booking-success-wa" href={waHref} target="_blank" rel="noreferrer" className="btn-whatsapp">
+                <a data-testid="booking-success-wa" href={waHref} onClick={handleExternalClick(waHref)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
                   <MessageCircle size={16} /> Chat on WhatsApp
                 </a>
                 <button data-testid="booking-reset" onClick={() => { setSuccess(false); setForm(initialForm); }} className="btn-outline-cream !text-maroon !border-maroon">
@@ -287,8 +289,9 @@ export default function Hall() {
                         key={o.whatsapp}
                         data-testid={i === 0 ? "booking-wa" : `booking-wa-${i}`}
                         href={ownerWa(o)}
+                        onClick={handleExternalClick(ownerWa(o))}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="btn-whatsapp !py-2.5 !px-4 text-sm"
                       >
                         <MessageCircle size={15} /> WhatsApp {o.name.split(" ")[0]}

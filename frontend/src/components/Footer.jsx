@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, MapPin, Clock, MessageCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { handleExternalClick } from "@/lib/openExternal";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -26,7 +27,7 @@ export default function Footer() {
             Full-service catering and a warm function hall — trusted by families in Mazgaon
             for weddings, pre-wedding functions and community celebrations since {SITE.foundedYear}.
           </p>
-          <a data-testid="footer-wa" href={waHref} target="_blank" rel="noreferrer" className="btn-whatsapp !py-2.5 !px-4 text-sm">
+          <a data-testid="footer-wa" href={waHref} onClick={handleExternalClick(waHref)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp !py-2.5 !px-4 text-sm">
             <MessageCircle size={16} /> Chat on WhatsApp
           </a>
         </div>
@@ -39,7 +40,7 @@ export default function Footer() {
               {SITE.addressLines.map((l) => (
                 <div key={l}>{l}</div>
               ))}
-              <a href={SITE.mapLink} target="_blank" rel="noreferrer" className="mt-1 inline-block text-gold hover:underline">Open in Maps →</a>
+              <a href={SITE.mapLink} onClick={handleExternalClick(SITE.mapLink)} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-gold hover:underline">Open in Maps →</a>
             </div>
           </div>
           <div className="flex items-center gap-3 text-sm text-cream/85"><Clock size={16} className="text-gold" />{SITE.hours}</div>
