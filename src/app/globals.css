@@ -1,0 +1,254 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --maroon: #6B2D31;
+    --maroon-deep: #501D21;
+    --gold: #D4AF37;
+    --gold-deep: #B49129;
+    --cream: #FBF9F6;
+    --cream-warm: #F4EEE3;
+    --charcoal: #2C2C2C;
+    --charcoal-soft: #5C5C5C;
+}
+
+html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+
+body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    letter-spacing: -0.006em;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+}
+
+.font-display,
+h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.021em;
+    line-height: 1.05;
+    /* Fraunces variable axes: high optical size for display + gentle softness. */
+    font-variation-settings: "opsz" 120, "SOFT" 30, "WONK" 0;
+    font-feature-settings: "kern" 1, "liga" 1, "dlig" 1, "ss01" 1;
+}
+
+/* Editorial italic accents (the gold emphasis words) get the real Fraunces
+   italic with a touch more wonk — characterful, not default-serif. */
+.font-display em, .font-display i, em.font-display, i.font-display,
+h1 em, h2 em, h3 em, .font-display.italic, .italic.font-display {
+    font-style: italic;
+    font-variation-settings: "opsz" 120, "SOFT" 45, "WONK" 1;
+}
+
+/* Body copy sits a hair looser than display for calm reading. */
+p { letter-spacing: -0.003em; }
+
+@layer base {
+    :root {
+        --background: 36 33% 97%;
+        --foreground: 0 0% 17%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 17%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 17%;
+        --primary: 357 41% 30%;
+        --primary-foreground: 36 33% 97%;
+        --secondary: 43 65% 52%;
+        --secondary-foreground: 0 0% 17%;
+        --muted: 36 25% 92%;
+        --muted-foreground: 0 0% 36%;
+        --accent: 43 65% 52%;
+        --accent-foreground: 0 0% 17%;
+        --destructive: 0 65% 45%;
+        --destructive-foreground: 36 33% 97%;
+        --border: 34 30% 87%;
+        --input: 34 30% 87%;
+        --ring: 357 41% 30%;
+        --radius: 0.9rem;
+    }
+}
+
+@layer base {
+    * { @apply border-border; }
+    body { @apply bg-background text-foreground; }
+}
+
+/* --- Utility helpers --- */
+.text-balance { text-wrap: balance; }
+
+/* Subtle grain overlay for premium feel */
+.grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+}
+
+/* Hero scroll track */
+.hero-track { position: relative; height: 500vh; }
+.hero-sticky { position: sticky; top: 0; height: 100vh; width: 100vw; overflow: hidden; }
+.hero-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+}
+.hero-gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.45) 70%, rgba(30,10,10,0.8) 100%);
+    pointer-events: none;
+}
+
+/* Interview player */
+.interview-frame {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    max-width: 360px;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(80, 29, 33, 0.35), 0 10px 20px -10px rgba(0,0,0,0.15);
+    background: #1a0d0e;
+}
+.interview-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Buttons — restrained shadows, crisp weight. Big colored glows read "AI";
+   a tight shadow + a hairline inner highlight reads considered. */
+.btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.85rem 1.55rem; border-radius: 9999px;
+    background: var(--maroon); color: var(--cream); font-weight: 600; letter-spacing: 0.005em;
+    transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+    box-shadow: 0 6px 16px -10px rgba(80,29,33,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.btn-primary:hover { background: var(--maroon-deep); transform: translateY(-1px); box-shadow: 0 12px 24px -12px rgba(80,29,33,0.55); }
+
+.btn-gold {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.85rem 1.55rem; border-radius: 9999px;
+    background: linear-gradient(180deg, #E3C25A 0%, var(--gold) 55%, var(--gold-deep) 100%);
+    color: #3a2606; font-weight: 700; letter-spacing: 0.005em;
+    transition: transform .25s ease, filter .25s ease, box-shadow .25s ease;
+    box-shadow: 0 6px 16px -10px rgba(180,145,41,0.6), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.btn-gold:hover { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 12px 26px -12px rgba(180,145,41,0.6); }
+
+.btn-outline-cream {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.75rem 1.4rem; border-radius: 9999px;
+    background: transparent; color: var(--cream); font-weight: 500;
+    border: 1px solid rgba(251,249,246,0.55);
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn-outline-cream:hover { background: var(--cream); color: var(--maroon); border-color: var(--cream); }
+
+.btn-whatsapp {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    padding: 0.85rem 1.55rem; border-radius: 9999px;
+    background: #25D366; color: #063a1a; font-weight: 700;
+    transition: transform .25s ease, filter .25s ease;
+    box-shadow: 0 6px 16px -10px rgba(37, 211, 102, 0.45);
+}
+.btn-whatsapp:hover { filter: brightness(1.03); transform: translateY(-1px); }
+
+/* Card — softer, more natural elevation and a subtler edge. */
+.card-warm {
+    background: #ffffff;
+    border: 1px solid rgba(180,145,41,0.14);
+    border-radius: 1.1rem;
+    box-shadow: 0 1px 2px rgba(80,29,33,0.04), 0 10px 30px -22px rgba(80, 29, 33, 0.35);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.card-warm:hover { transform: translateY(-3px); border-color: rgba(180,145,41,0.28); box-shadow: 0 2px 4px rgba(80,29,33,0.05), 0 22px 44px -26px rgba(80, 29, 33, 0.32); }
+
+/* Chips */
+.chip {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 9999px;
+    background: rgba(244,238,227,0.7);
+    color: var(--maroon-deep);
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.005em;
+    border: 1px solid rgba(180,145,41,0.22);
+    transition: background-color .25s ease, border-color .25s ease;
+}
+.chip:hover { background: var(--cream-warm); border-color: rgba(180,145,41,0.4); }
+
+/* Reveal on scroll (basic) */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Play button overlay for interview */
+.play-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.55));
+    cursor: pointer;
+    transition: background-color .3s ease;
+}
+.play-overlay:hover { background: linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.35)); }
+.play-btn {
+    width: 76px; height: 76px; border-radius: 9999px;
+    background: rgba(251,249,246,0.92);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--maroon); box-shadow: 0 12px 30px -8px rgba(0,0,0,0.4);
+}
+
+/* Section kicker — editorial small-caps label with hairline rules.
+   Sans + tight uppercase reads as an art-directed detail, not a template band. */
+.gold-divider {
+    display: flex; align-items: center; gap: 0.9rem;
+    color: var(--gold-deep);
+    font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.28em; text-transform: uppercase;
+}
+.gold-divider > span { flex: none; padding-top: 0.06em; }
+.gold-divider::before, .gold-divider::after {
+    content: ""; flex: 1 1 auto; height: 1px; max-width: 4.5rem;
+    background: linear-gradient(90deg, transparent, rgba(180,145,41,0.55));
+}
+.gold-divider::after { background: linear-gradient(90deg, rgba(180,145,41,0.55), transparent); }
+/* Left-aligned kickers only need the trailing rule. */
+.gold-divider.justify-start::before,
+.gold-divider:not(.mx-auto):not([class*="justify-center"])::before { display: none; }
+
+/* Selection */
+::selection { background: rgba(212, 175, 55, 0.35); color: var(--maroon-deep); }
+
+/* Hero headline pill (mobile fallback) */
+.hero-headline-wrap {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 1.25rem 6vh 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .hero-headline-wrap { padding: 0 6vw 8vh 6vw; }
+}
+
+/* Book Now emphasis — a quiet, static gold ring instead of a looping pulse.
+   Restraint reads premium; an infinite pulse reads like a template CTA. */
+.pulse-gold {
+    box-shadow: 0 0 0 1px rgba(212,175,55,0.35), 0 6px 16px -10px rgba(180,145,41,0.6), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.pulse-gold:hover { box-shadow: 0 0 0 1px rgba(212,175,55,0.5), 0 12px 26px -12px rgba(180,145,41,0.6); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn-primary:hover, .btn-gold:hover, .btn-whatsapp:hover, .card-warm:hover { transform: none; }
+    .pulse-gold { animation: none; }
+}
