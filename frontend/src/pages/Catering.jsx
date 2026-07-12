@@ -4,6 +4,7 @@ import { FOOD_GALLERY, EVENT_TAGS, PACKAGES, SITE } from "@/lib/site";
 import { useReveal } from "@/hooks/useReveal";
 import { handleExternalClick } from "@/lib/openExternal";
 import HorizontalScroll from "@/components/HorizontalScroll";
+import ChickenSpecialsSection from "@/components/ChickenSpecialsSection";
 
 export default function Catering() {
   useReveal();
@@ -83,7 +84,7 @@ export default function Catering() {
               <button
                 data-testid={`package-cta-${p.name.toLowerCase()}`}
                 onClick={() => navigate("/hall#booking")}
-                className={p.featured ? "btn-gold mt-auto" : "btn-primary mt-auto"}
+                className={p.featured ? "btn-gold-gradient mt-auto" : "btn-primary mt-auto"}
               >
                 Enquire for {p.name}
               </button>
@@ -123,6 +124,9 @@ export default function Catering() {
         <div className="h-20" />
       </section>
 
+      {/* CHICKEN SPECIALS — full-screen scroll storytelling */}
+      <ChickenSpecialsSection />
+
       {/* HOW IT WORKS */}
       <section className="bg-cream-warm">
         <div className="max-w-6xl mx-auto px-5 lg:px-8 py-20">
@@ -160,7 +164,7 @@ export default function Catering() {
             Share a few details and we'll get back with pricing and a tasting slot.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <button data-testid="catering-cta-book" onClick={() => navigate("/hall#booking")} className="btn-gold">Book Now →</button>
+            <button data-testid="catering-cta-book" onClick={() => navigate("/hall#booking")} className="btn-gold-gradient">Book Now →</button>
             <a
               data-testid="catering-cta-wa"
               href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent("Hi Babji! I'd like to enquire about catering.")}`}

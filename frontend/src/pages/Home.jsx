@@ -5,6 +5,9 @@ import InterviewPlayer from "@/components/InterviewPlayer";
 import { SITE, FOOD_GALLERY, HALL_GALLERY, HIGHLIGHTS, TESTIMONIALS, SIGNATURE_DISHES } from "@/lib/site";
 import { useReveal } from "@/hooks/useReveal";
 import HorizontalScroll from "@/components/HorizontalScroll";
+import ChickenSpecialsSection from "@/components/ChickenSpecialsSection";
+import SpiceParticles from "@/components/SpiceParticles";
+import GoldenDivider from "@/components/GoldenDivider";
 
 export default function Home() {
   useReveal();
@@ -110,8 +113,9 @@ export default function Home() {
       </section>
 
       {/* SIGNATURE DISHES — real Babji favourites */}
-      <section className="bg-cream">
-        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20">
+      <section className="bg-cream relative">
+        <SpiceParticles count={12} />
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-20">
           <div className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6 reveal">
             <div>
               <div className="gold-divider mb-4 justify-start max-w-xs"><span>Signature Dishes</span></div>
@@ -138,6 +142,11 @@ export default function Home() {
                   className="w-full h-[440px] object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
+                <div className="steam-container" aria-hidden>
+                  <span className="steam-puff" />
+                  <span className="steam-puff" />
+                  <span className="steam-puff" />
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <div className="absolute top-4 left-4">
                   <span className="chip !bg-black/40 !text-gold !border-gold/40 !backdrop-blur">
@@ -164,6 +173,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* CHICKEN SPECIALS — full-screen scroll storytelling */}
+      <ChickenSpecialsSection />
 
       {/* HIGHLIGHTS — teddy-style horizontal scroll */}
       <section className="bg-cream">
@@ -230,7 +242,7 @@ export default function Home() {
             Tell us your date and guest count. We'll cook, serve and take care of it all — you just show up and celebrate.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <button data-testid="cta-book-now" onClick={() => navigate("/hall#booking")} className="btn-gold text-base">
+            <button data-testid="cta-book-now" onClick={() => navigate("/hall#booking")} className="btn-gold-gradient text-base">
               Book Now →
             </button>
             <Link to="/catering" data-testid="cta-menu" className="btn-outline-cream text-sm">See our menu</Link>

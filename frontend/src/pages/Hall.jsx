@@ -239,7 +239,7 @@ export default function Hall() {
             </div>
           ) : (
             <form onSubmit={submit} className="grid lg:grid-cols-2 gap-10" data-testid="booking-form">
-              <div className="bg-cream/5 backdrop-blur rounded-3xl p-6 md:p-8 border border-cream/10 space-y-5">
+              <div className="glass-card p-6 md:p-8 space-y-5">
                 <Field label="Function type">
                   <select
                     data-testid="field-function-type"
@@ -276,7 +276,7 @@ export default function Hall() {
                 {errorMsg && <div data-testid="booking-error" className="text-sm text-gold">{errorMsg}</div>}
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button data-testid="booking-submit" type="submit" disabled={submitting} className="btn-gold text-base disabled:opacity-70">
+                  <button data-testid="booking-submit" type="submit" disabled={submitting} className="btn-gold-gradient text-base disabled:opacity-70">
                     {submitting ? "Sending…" : "Submit Enquiry"}
                   </button>
                 </div>

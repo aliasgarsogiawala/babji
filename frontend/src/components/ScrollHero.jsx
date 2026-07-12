@@ -164,7 +164,7 @@ export default function ScrollHero() {
                 <h2 className="font-display text-cream text-4xl sm:text-5xl md:text-6xl leading-[1.05] mb-6 text-balance">
                   Let's make it unforgettable.
                 </h2>
-                <button data-testid="hero-book-cta" onClick={bookNow} className="btn-gold pulse-gold text-base">
+                <button data-testid="hero-book-cta" onClick={bookNow} className="btn-gold-gradient pulse-gold text-base">
                   Book Your Function →
                 </button>
               </div>

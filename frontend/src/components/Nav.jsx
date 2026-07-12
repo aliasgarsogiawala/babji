@@ -76,7 +76,7 @@ export default function Nav() {
           <button
             data-testid="nav-book-now"
             onClick={bookNow}
-            className="btn-gold pulse-gold !py-2.5 !px-5 text-sm"
+            className="btn-gold-gradient pulse-gold !py-2.5 !px-5 text-sm"
           >
             Book Now
           </button>

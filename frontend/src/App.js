@@ -8,12 +8,22 @@ import Footer from "@/components/Footer";
 import Home from "@/pages/Home";
 import Catering from "@/pages/Catering";
 import Hall from "@/pages/Hall";
+import LoadingScreen from "@/components/LoadingScreen";
+import ScrollProgress from "@/components/ScrollProgress";
 import { useLenis } from "@/hooks/useLenis";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (hash) return; // let Hall handle its own #booking scroll
+    if (hash) {
+      // Smooth-scroll to the anchor when hash is present.
+      const scrollToHash = () => {
+        const el = document.getElementById(hash.replace("#", ""));
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      const t = setTimeout(scrollToHash, 250);
+      return () => clearTimeout(t);
+    }
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [pathname, hash]);
   return null;
@@ -21,11 +31,14 @@ function ScrollToTop() {
 
 function Shell() {
   useLenis();
+  const location = useLocation();
   return (
     <>
+      <LoadingScreen />
+      <ScrollProgress />
       <ScrollToTop />
       <Nav />
-      <main>
+      <main key={location.pathname} className="page-fade">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/catering" element={<Catering />} />

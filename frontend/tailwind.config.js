@@ -19,23 +19,28 @@ module.exports = {
       },
       colors: {
         maroon: {
-          DEFAULT: '#6B2D31',
-          deep: '#501D21',
-          soft: '#8B3A3F',
+          DEFAULT: '#2E1F17',
+          deep: '#1F150F',
+          soft: '#8B0000',
         },
         gold: {
-          DEFAULT: '#D4AF37',
-          deep: '#B49129',
-          soft: '#E5C97A',
+          DEFAULT: '#C89B3C',
+          deep: '#A67F26',
+          soft: '#E4C46A',
         },
         cream: {
-          DEFAULT: '#FBF9F6',
-          warm: '#F4EEE3',
-          deep: '#EDE3D1',
+          DEFAULT: '#F7F2EB',
+          warm: '#EFE7D8',
+          deep: '#E4D6BE',
         },
         charcoal: {
           DEFAULT: '#2C2C2C',
           soft: '#5C5C5C',
+        },
+        accent: {
+          red: '#8B0000',
+          DEFAULT: 'hsl(var(--accent))',
+          foreground: 'hsl(var(--accent-foreground))'
         },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
@@ -58,10 +63,6 @@ module.exports = {
         muted: {
           DEFAULT: 'hsl(var(--muted))',
           foreground: 'hsl(var(--muted-foreground))'
-        },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))'
         },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
