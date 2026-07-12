@@ -145,7 +145,29 @@ export default function ScrollHero() {
 
         <div className="hero-headline-wrap">
           <div className="max-w-3xl">
-            {state < 3 && (
+            {state === 0 && (
+              <>
+                <div className="hr-eyebrow text-gold text-xs md:text-sm tracking-[0.35em] uppercase mb-3">
+                  {HEADLINES[0].eyebrow}
+                </div>
+                <h1 className="hr-heading font-display text-cream text-4xl sm:text-5xl md:text-6xl leading-[1.05] text-balance">
+                  {HEADLINES[0].title}
+                </h1>
+                <div className="hr-line" aria-hidden />
+                <p className="hr-sub text-cream/85 text-base md:text-lg max-w-xl">
+                  Weddings, pre-wedding functions &amp; fine dining catering — served with love in Mazgaon since {SITE.foundedYear}.
+                </p>
+                <div className="hr-cta mt-6 flex flex-wrap gap-4">
+                  <button data-testid="hero-book-btn" onClick={bookNow} className="btn-gold-gradient text-sm md:text-base">
+                    Book Your Function →
+                  </button>
+                  <button data-testid="hero-explore-btn" onClick={() => navigate("/catering")} className="btn-outline-cream text-sm">
+                    Explore Catering
+                  </button>
+                </div>
+              </>
+            )}
+            {(state === 1 || state === 2) && (
               <>
                 <div key={`e-${state}`} className="text-gold text-xs md:text-sm tracking-[0.35em] uppercase mb-3 animate-fade-in">
                   {HEADLINES[state].eyebrow}

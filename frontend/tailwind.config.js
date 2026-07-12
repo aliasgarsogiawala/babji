@@ -9,7 +9,7 @@ module.exports = {
     extend: {
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Manrope"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
       },
       borderRadius: {
@@ -24,14 +24,14 @@ module.exports = {
           soft: '#8B0000',
         },
         gold: {
-          DEFAULT: '#C89B3C',
-          deep: '#A67F26',
-          soft: '#E4C46A',
+          DEFAULT: '#C8A24D',
+          deep: '#A4823A',
+          soft: '#DFC27A',
         },
         cream: {
-          DEFAULT: '#F7F2EB',
-          warm: '#EFE7D8',
-          deep: '#E4D6BE',
+          DEFAULT: '#F8F5F0',
+          warm: '#EFEAE0',
+          deep: '#E5DECF',
         },
         charcoal: {
           DEFAULT: '#2C2C2C',

@@ -32,6 +32,8 @@ export const SITE = {
   brandLogo:
     "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/348tjm9s_Gemini_Generated_Image_32gg2e32gg2e32gg.webp",
 
+  brandVideo:
+    "https://customer-assets.emergentagent.com/job_festive-hall-mumbai/artifacts/c66dvyrh_this_is_my_brand_logo_and_i_wa.mp4",
   heroVideo:
     "https://customer-assets.emergentagent.com/job_a764dbb0-40a6-4d2e-8613-654ecab78d05/artifacts/5t0w1uxc_251512.mp4",
   interviewVideo:

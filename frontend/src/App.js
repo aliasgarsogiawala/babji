@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import Home from "@/pages/Home";
 import Catering from "@/pages/Catering";
 import Hall from "@/pages/Hall";
-import LoadingScreen from "@/components/LoadingScreen";
+import IntroExperience from "@/components/IntroExperience";
 import ScrollProgress from "@/components/ScrollProgress";
 import { useLenis } from "@/hooks/useLenis";
 
@@ -34,7 +34,7 @@ function Shell() {
   const location = useLocation();
   return (
     <>
-      <LoadingScreen />
+      <IntroExperience />
       <ScrollProgress />
       <ScrollToTop />
       <Nav />

@@ -322,7 +322,7 @@ function Field({ label, children }) {
       {children}
       <style>{`
         .input-dark { width: 100%; padding: 0.85rem 1rem; border-radius: 0.9rem; background: rgba(251,249,246,0.06); color: #FBF9F6;
-          border: 1px solid rgba(251,249,246,0.16); font-family: 'DM Sans', sans-serif; outline: none; transition: border-color .2s, background-color .2s; }
+          border: 1px solid rgba(251,249,246,0.16); font-family: 'Manrope', sans-serif; outline: none; transition: border-color .2s, background-color .2s; }
         .input-dark::placeholder { color: rgba(251,249,246,0.45); }
         .input-dark:focus { border-color: #D4AF37; background: rgba(251,249,246,0.1); }
         .input-dark option { color: #2C2C2C; background: #FBF9F6; }

@@ -33,15 +33,15 @@ export default function GoldenDivider({ label, className = "" }) {
       <svg className={`svg-divider max-w-[420px] flex-1 ${inView ? "in" : ""}`} viewBox="0 0 400 20" preserveAspectRatio="none">
         <defs>
           <linearGradient id="goldGrad" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="rgba(200,155,60,0)" />
-            <stop offset="50%" stopColor="#C89B3C" />
-            <stop offset="100%" stopColor="rgba(200,155,60,0)" />
+            <stop offset="0%" stopColor="rgba(200,162,77,0)" />
+            <stop offset="50%" stopColor="#C8A24D" />
+            <stop offset="100%" stopColor="rgba(200,162,77,0)" />
           </linearGradient>
         </defs>
         <path className="sweep" d="M0 10 L180 10 M220 10 L400 10" />
         <g transform="translate(200 10)">
-          <path d="M-8 0 L0 -6 L8 0 L0 6 Z" fill="#C89B3C" opacity="0.9" />
-          <circle cx="0" cy="0" r="1.4" fill="#F7F2EB" />
+          <path d="M-8 0 L0 -6 L8 0 L0 6 Z" fill="#C8A24D" opacity="0.9" />
+          <circle cx="0" cy="0" r="1.4" fill="#F8F5F0" />
         </g>
       </svg>
       {label && (

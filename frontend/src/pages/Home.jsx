@@ -70,10 +70,12 @@ export default function Home() {
               </p>
             </div>
             <div className="reveal order-1 lg:order-2 flex justify-center">
+              <div data-parallax>
               <InterviewPlayer
                 src={SITE.interviewVideo}
                 poster="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=70"
               />
+              </div>
             </div>
           </div>
         </div>

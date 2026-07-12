@@ -37,7 +37,7 @@ export default function Nav() {
   return (
     <header
       data-testid="site-nav"
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`site-nav fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
           ? "bg-cream/90 backdrop-blur-md border-b border-cream-warm shadow-[0_6px_20px_-14px_rgba(80,29,33,0.25)]"
           : "bg-transparent"

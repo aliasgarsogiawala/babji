@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// Global Lenis smooth scroll — respects prefers-reduced-motion.
+// Global Lenis smooth scroll, synced with GSAP ScrollTrigger.
 export function useLenis() {
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -14,6 +15,8 @@ export function useLenis() {
       smoothWheel: true,
       smoothTouch: false,
     });
+
+    lenis.on("scroll", ScrollTrigger.update);
 
     let rafId;
     const raf = (time) => {
