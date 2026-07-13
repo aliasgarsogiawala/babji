@@ -1,0 +1,8 @@
+[build]
+command = "cd frontend && corepack yarn install && CI=false corepack yarn build"
+publish = "frontend/build"
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200

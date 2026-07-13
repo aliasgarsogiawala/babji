@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev": "cd frontend && corepack yarn start",
+    "build": "cd frontend && corepack yarn install && CI=false corepack yarn build",
+    "start": "cd frontend && npx serve -s build",
+    "lint": "cd frontend && corepack yarn test --watchAll=false"
   },
   "dependencies": {
     "@hookform/resolvers": "5.0.1",
